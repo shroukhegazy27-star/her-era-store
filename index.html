@@ -290,6 +290,7 @@ draw();upd()}
 if(document.body.getAttribute("data-public")!=="true"){try{var SAVED=JSON.parse(localStorage.getItem("herEraStore")||"null");if(SAVED&&typeof SAVED==="object")D=Object.assign(D,SAVED)}catch(e){}}
 D.looks=D.looks||[];
 var BASE=[{n:"Dresses",e:"👗",c:"var(--blush)"},{n:"Tops",e:"👚",c:"var(--peach)"},{n:"Bags",e:"👜",c:"var(--lav)"},{n:"Accessories",e:"🎀",c:"var(--sky)"}];
+D.cats=Array.isArray(D.cats)?D.cats:BASE.map(function(x){return x.n});
 var BG=["var(--blush)","var(--peach)","var(--lav)","var(--sky)","var(--mint)"];
 var cart={},cur="All",qs="",code=null,T={},editingId=null,activeProduct=null,$=function(i){return document.getElementById(i)};
 function esc(s){return String(s).replace(/[&<>"']/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]})}
@@ -391,10 +392,12 @@ if(existing)D.products[index]=o;else D.products.unshift(o);
 draw();if(!saveLocal()){if(existing)D.products[index]=existing;else D.products.shift();draw();alist();return}
 resetProductForm();alist();toast(existing?"Product updated":"Product added")};
 $("aclose").onclick=function(){mode("a",false)};
-function saveLocal(){try{localStorage.setItem("herEraStore",JSON.stringify(D));dbSync("Products","id",D.products.map(function(p){return[p.id,p.n,p.c,p.p,p.o||"",p.img||"",p.t||"",p.b||"",p.d||"",p.so?"FALSE":"TRUE",p.stock!==undefined&&p.stock!==null?p.stock:"",p.s||"",p.k||""]}));
+function saveLocal(){var cacheSaved=true;try{localStorage.setItem("herEraStore",JSON.stringify(D))}catch(e){cacheSaved=false}
+dbSync("Products","id",D.products.map(function(p){return[p.id,p.n,p.c,p.p,p.o||"",p.img||"",p.t||"",p.b||"",p.d||"",p.so?"FALSE":"TRUE",p.stock!==undefined&&p.stock!==null?p.stock:"",p.s||"",p.k||""]}));
 dbSync("Categories","name",D.cats.map(function(c){return[c,"✦","", "TRUE"]}));
 dbSync("Coupons","code",(D.codes||[]).map(function(c){return[c.c,c.p,0,"FALSE","TRUE",""]}));
-dbSync("Reviews","review_id",(D.reviews||[]).map(function(r,i){return["R"+i,new Date().toISOString(),r.n,5,r.t,"TRUE"]}));return true}catch(e){toast("Browser storage is full");return false}}
+dbSync("Reviews","review_id",(D.reviews||[]).map(function(r,i){return["R"+i,new Date().toISOString(),r.n,5,r.t,"TRUE"]}));
+if(!cacheSaved)toast("Browser cache is full; saving to the shared database");return true}
 $("sv").onclick=async function(){D.wa=$("aw").value.replace(/\D/g,"");D.ig=$("ai").value.trim();D.tt=$("at2").value.trim();D.fee=Number($("afe").value)||0;D.free=Number($("afr").value)||0;D.policy=$("apo").value.trim();
 D.codes=$("acd").value.split(",").map(function(s){var a=s.split("=");return{c:(a[0]||"").trim().toUpperCase(),p:Number(a[1])}}).filter(function(c){return c.c&&c.p>0&&c.p<=90});
 var h=$("ah").files[0];if(h){try{D.hero=await up(h)}catch(e){toast("Hero photo upload failed")}}
