@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="theme-color" content="#ffffff"><meta property="og:title" content="Her Era – Made to Be Her"><meta property="og:description" content="Contemporary fashion, made to be her. Shop the latest Her Era collection."><meta property="og:type" content="website">
 <title>Her Era – Made to Be Her</title>
-<meta name="claude:search" content="Her Era is a contemporary fashion boutique. Browse the latest collection, add products to your bag and send your order on WhatsApp. The owner can manage products in the built-in store panel.">
+<meta name="claude:search" content="Her Era is a contemporary fashion boutique. Browse the latest collection, add products to your bag and send your order on WhatsApp. Products are managed privately through the store spreadsheet.">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700;800&family=Jost:wght@300;400;500;600&display=swap" rel="stylesheet">
@@ -214,10 +214,10 @@ s{color:var(--mute);font-weight:300;font-size:13px}.sold{color:var(--mute);font-
  .editorial #benefits{grid-template-columns:repeat(2,1fr)}
  .editorial .strip{justify-content:center;gap:8px 20px}
 }
-@media(max-width:420px){.editorial .cats{grid-template-columns:1fr 1fr}.editorial .cat:last-child{display:none}.editorial nav{gap:12px}}
+@media(max-width:420px){.editorial .cats{grid-template-columns:1fr 1fr}.editorial .cat:last-child{display:none}.editorial nav{gap:12px}}body[data-public="true"] #mg,body[data-public="true"] #ad{display:none!important}
 </style>
 </head>
-<body class="editorial">
+<body class="editorial" data-public="true">
 <header>
 <a href="#" class="wordmark" aria-label="Her Era">HER ERA</a>
 <nav><a href="#shop">Shop</a><a href="#looks">The Edit</a><a href="#about">About</a></nav>
@@ -228,7 +228,7 @@ s{color:var(--mute);font-weight:300;font-size:13px}.sold{color:var(--mute);font-
 <section id="shop"><div class="t"><h2>Best sellers</h2><p>Pieces you keep coming back to.</p></div><input id="sq" placeholder="Search products…" style="max-width:340px;display:block;margin:0 0 16px"><div class="tabs" id="tabs"></div><div class="grid" id="gr"></div></section>
 <section id="looks" hidden><div class="t"><h2>The Edit</h2><p>Style inspiration, the Her Era way.</p></div><div class="look-grid" id="lookgrid"></div></section>
 <section id="about"><div class="about-gallery" id="aboutgallery"></div><div class="about"><h2>Her Era</h2><p>We believe every girl deserves pieces that feel like her: confident, effortless and entirely her own. Discover the collection and make it yours.</p><a class="btn" href="#shop" style="margin-top:20px">Discover the collection</a></div></section>
-<div id="benefits"><div class="benefit"><span>↗</span><div><b>Complimentary shipping</b>On orders over 1,500 EGP</div></div><div class="benefit"><span>↻</span><div><b>Easy returns</b>14-day return policy</div></div><div class="benefit"><span>◇</span><div><b>Authenticity guaranteed</b>Thoughtfully selected pieces</div></div><div class="benefit"><span>♧</span><div><b>Customer service</b>Here when you need us</div></div></div>
+<div id="benefits"><div class="benefit"><span>↗</span><div><b>Delivery</b>Fees confirmed on WhatsApp</div></div><div class="benefit"><span>↻</span><div><b>Returns &amp; exchanges</b>Contact us on WhatsApp</div></div><div class="benefit"><span>◇</span><div><b>Authenticity guaranteed</b>Thoughtfully selected pieces</div></div><div class="benefit"><span>♧</span><div><b>Customer service</b>Here when you need us</div></div></div>
 <section id="rv" style="padding-bottom:0"></section><section id="pl" style="padding-top:20px"></section>
 <footer><a href="#" class="wordmark">HER ERA</a><div id="sc"></div><div style="margin-top:14px">© 2026 Her Era. Made to be her.</div></footer>
 <a class="wa" id="wf" href="#" target="_blank" rel="noopener" aria-label="Chat on WhatsApp">💬</a>
@@ -236,8 +236,8 @@ s{color:var(--mute);font-weight:300;font-size:13px}.sold{color:var(--mute);font-
 <div id="pm" role="dialog" aria-modal="true" aria-labelledby="pmname"><div class="product-sheet"><button class="detail-close" id="pmclose" aria-label="Close product details">×</button><div class="detail-photo" id="pmphoto"></div><div class="detail-copy"><div class="detail-category" id="pmcategory"></div><h2 id="pmname"></h2><div class="detail-price" id="pmprice"></div><p class="detail-description" id="pmdescription"></p><div id="pmoptions"></div><p class="detail-stock" id="pmstock"></p><button class="btn" id="pmadd">Add to bag</button><a class="detail-link" id="pmwa" target="_blank" rel="noopener">Questions? Message us on WhatsApp</a></div></div></div>
 <aside id="dr"><h2>Your bag 🛍️</h2><div id="items"></div>
 <div class="tot"><span>Total</span><b id="tt">0 EGP</b></div>
-<div class="cr" style="margin-bottom:8px"><input id="cd" placeholder="Discount code"><button class="ib" id="cd2">Apply</button></div><div id="sm"></div>
-<input id="cn1" placeholder="Your name"><input id="cp" type="tel" placeholder="Phone number"><textarea id="ca" rows="2" placeholder="Delivery address"></textarea><input id="cm" placeholder="Notes (size, color…)">
+<div class="cr" style="margin-bottom:8px"><input id="cd" placeholder="Discount code"><button class="ib" id="cd2">Apply</button></div><div id="sm"></div><label for="pay">طريقة الدفع</label><select id="pay"><option value="الدفع عند الاستلام">الدفع عند الاستلام</option><option value="إنستاباي">إنستاباي</option></select>
+<input id="cn1" placeholder="Your name"><input id="cp" type="tel" placeholder="Phone number"><textarea id="ca" rows="2" placeholder="Delivery address"></textarea><input id="cm" placeholder="Notes (size, color…)"><p class="admin-hint">سيتم إرسال تفاصيل الطلب وبيانات التواصل إلى المتجر عبر واتساب. مصاريف الشحن تُؤكد عبر واتساب.</p>
 <button class="btn g" id="co">Order on WhatsApp 💬</button></aside>
 <aside id="ad"><div class="admin-head"><h2>Manage store ⚙️</h2><button class="close-admin" id="aclose" aria-label="Close management panel">×</button></div>
 <div class="admin-section">
@@ -274,9 +274,9 @@ s{color:var(--mute);font-weight:300;font-size:13px}.sold{color:var(--mute);font-
 </div>
 <div class="admin-actions"><button class="btn g" id="sv">Save &amp; publish</button></div><p class="admin-hint">Changes are saved in this browser. Publish again to update the customer-facing version.</p></aside>
 <div id="toast"></div>
-<script id="data" type="application/json">{"wa": "", "ig": "", "tt": "", "fee": 0, "free": 0, "codes": [], "reviews": [], "looks": [], "hero": "", "policy": "Delivery fees depend on your governorate and are confirmed on WhatsApp. For exchanges or any question, message us on WhatsApp.", "products": [{"id": 1, "n": "Satin Slip Dress", "c": "Dresses", "p": 890, "e": "👗", "t": "New", "b": "var(--blush)"}, {"id": 2, "n": "Floral Midi Dress", "c": "Dresses", "p": 1150, "e": "🌸", "t": "Best seller", "b": "var(--peach)"}, {"id": 3, "n": "Cropped Cardigan", "c": "Tops", "p": 520, "e": "🧶", "t": "", "b": "var(--lav)"}, {"id": 4, "n": "Ruffle Blouse", "c": "Tops", "p": 430, "e": "👚", "t": "New", "b": "var(--sky)"}, {"id": 5, "n": "Mini Shoulder Bag", "c": "Bags", "p": 640, "e": "👜", "t": "Best seller", "b": "var(--mint)"}, {"id": 6, "n": "Pearl Tote", "c": "Bags", "p": 780, "e": "🛍️", "t": "", "b": "var(--blush)"}, {"id": 7, "n": "Pearl Hair Clips", "c": "Accessories", "p": 120, "e": "🎀", "t": "Set of 6", "b": "var(--peach)"}, {"id": 8, "n": "Heart Necklace", "c": "Accessories", "p": 210, "e": "💖", "t": "", "b": "var(--lav)"}, {"id": 9, "n": "Charm Bracelet", "c": "Accessories", "p": 180, "e": "📿", "t": "New", "b": "var(--sky)"}, {"id": 10, "n": "Bow Scrunchies", "c": "Accessories", "p": 95, "e": "🩷", "t": "3 pack", "b": "var(--mint)"}]}</script>
+<script id="data" type="application/json">{"wa": "201030468122", "ig": "", "tt": "", "fee": 0, "free": 0, "codes": [], "reviews": [], "looks": [], "hero": "", "policy": "Delivery fees depend on your governorate and are confirmed on WhatsApp. For exchanges or any question, message us on WhatsApp.", "products": [{"id": 1, "n": "Satin Slip Dress", "c": "Dresses", "p": 890, "e": "👗", "t": "New", "b": "var(--blush)"}, {"id": 2, "n": "Floral Midi Dress", "c": "Dresses", "p": 1150, "e": "🌸", "t": "Best seller", "b": "var(--peach)"}, {"id": 3, "n": "Cropped Cardigan", "c": "Tops", "p": 520, "e": "🧶", "t": "", "b": "var(--lav)"}, {"id": 4, "n": "Ruffle Blouse", "c": "Tops", "p": 430, "e": "👚", "t": "New", "b": "var(--sky)"}, {"id": 5, "n": "Mini Shoulder Bag", "c": "Bags", "p": 640, "e": "👜", "t": "Best seller", "b": "var(--mint)"}, {"id": 6, "n": "Pearl Tote", "c": "Bags", "p": 780, "e": "🛍️", "t": "", "b": "var(--blush)"}, {"id": 7, "n": "Pearl Hair Clips", "c": "Accessories", "p": 120, "e": "🎀", "t": "Set of 6", "b": "var(--peach)"}, {"id": 8, "n": "Heart Necklace", "c": "Accessories", "p": 210, "e": "💖", "t": "", "b": "var(--lav)"}, {"id": 9, "n": "Charm Bracelet", "c": "Accessories", "p": 180, "e": "📿", "t": "New", "b": "var(--sky)"}, {"id": 10, "n": "Bow Scrunchies", "c": "Accessories", "p": 95, "e": "🩷", "t": "3 pack", "b": "var(--mint)"}]}</script>
 <script>
-var D=JSON.parse(document.getElementById("data").textContent);
+var D=JSON.parse(document.getElementById("data").textContent); if(document.body.getAttribute("data-public")==="true")D.products=[];
 var DB="https://script.google.com/macros/s/AKfycbx348jzGbW8_Vhg93wckh0jmMvYaDxWjHFw9-A8YsCus4QuT-nltbFMPi2anMYTHlIrhw/exec";
 async function dbGet(sheet){try{var r=await fetch(DB+"?sheet="+encodeURIComponent(sheet));if(!r.ok)return[];return await r.json()}catch(e){return[]}}
 async function dbPost(payload){try{await fetch(DB,{method:"POST",mode:"no-cors",headers:{"Content-Type":"text/plain"},body:JSON.stringify(payload)});return true}catch(e){return false}}
@@ -306,7 +306,7 @@ function opts(x){var h="";[["s",x.s],["k",x.k]].forEach(function(a){if(a[1])h+='
 function draw(){var C=cl();
 $("cg").innerHTML=C.slice(0,3).map(function(x){var p=D.products.filter(function(y){return y.c==x.n&&!(tracked(y)&&Number(y.stock)<=0)})[0];return '<button class="cat" data-c="'+esc(x.n)+'"><span class="cat-photo">'+(p&&p.img?pic(p):'<span class="cat-fallback">'+esc(x.n.charAt(0).toUpperCase())+'</span>')+'</span><b>'+esc(x.n)+'</b></button>'}).join("");
 $("tabs").innerHTML=["All"].concat(C.map(function(x){return x.n})).map(function(a){return '<button class="tab'+(a==cur?' on':'')+'" data-c="'+esc(a)+'">'+esc(a)+'</button>'}).join("");
-$("gr").innerHTML=D.products.filter(function(x){return !(tracked(x)&&Number(x.stock)<=0)&&(cur=="All"||x.c==cur)&&x.n.toLowerCase().indexOf(qs)>-1}).map(function(x){var sold=soldOut(x);return '<div class="p" data-id="'+x.id+'"><div class="pi" style="background:'+(x.b||BG[0])+'">'+pic(x)+(sold?'<em>Sold out</em>':x.o?'<em>Sale</em>':x.t?'<em>'+esc(x.t)+'</em>':'')+'</div><div class="pb"><h3>'+esc(x.n)+'</h3><small>'+esc(x.c)+'</small>'+opts(x)+'<div class="pr"><b>'+(x.o?'<s>'+Number(x.o).toLocaleString()+'</s> ':'')+fmt(x.p)+'</b>'+(sold?'<span class="sold">Sold out</span>':'<button class="add" data-id="'+x.id+'" aria-label="Add to bag">+</button>')+'</div><button class="details" data-detail="'+x.id+'">View details</button></div></div>'}).join("")||'<div class="empty" style="grid-column:1/-1">No products found</div>';
+$("gr").innerHTML=D.products.filter(function(x){return !(tracked(x)&&Number(x.stock)<=0)&&(cur=="All"||x.c==cur)&&x.n.toLowerCase().indexOf(qs)>-1}).map(function(x){var sold=soldOut(x);return '<div class="p" data-id="'+x.id+'"><div class="pi" style="background:'+(x.b||BG[0])+'">'+pic(x)+(sold?'<em>Sold out</em>':x.o?'<em>Sale</em>':x.t?'<em>'+esc(x.t)+'</em>':'')+'</div><div class="pb"><h3>'+esc(x.n)+'</h3><small>'+esc(x.c)+'</small>'+opts(x)+'<div class="pr"><b>'+(x.o?'<s>'+Number(x.o).toLocaleString()+'</s> ':'')+fmt(x.p)+'</b>'+(sold?'<span class="sold">Sold out</span>':'<button class="add" data-id="'+x.id+'" aria-label="Add to bag">+</button>')+'</div><button class="details" data-detail="'+x.id+'">View details</button></div></div>'}).join("")||'<div class="empty" style="grid-column:1/-1">المنتجات هتظهر هنا قريبًا</div>';
 $("looks").hidden=!D.looks.length;
 $("lookgrid").innerHTML=D.looks.map(function(x){return '<div class="look-card"><img src="'+esc(assetUrl(x.img))+'" alt="'+esc(x.title)+'"><b>'+esc(x.title)+'</b></div>'}).join("");
 $("aboutgallery").innerHTML=D.products.slice(0,3).map(function(x){return x.img?pic(x):'<div class="look-fallback">'+esc(String(x.n||"H").trim().charAt(0).toUpperCase())+'</div>'}).join("");
@@ -350,9 +350,9 @@ if(!cartInStock())return;
 if(!D.wa){toast("WhatsApp number is not set yet");return}
 var nm=$("cn1").value.trim(),ph=$("cp").value.trim(),ad=$("ca").value.trim();if(!nm||!ph||!ad){toast("Please fill your name, phone and address");return}
 var L=["طلب جديد من Her Era 🎀",""];Object.keys(cart).forEach(function(k){var a=k.split("|"),x=fp(a[0]),v=[a[1],a[2]].filter(Boolean).join(", ");L.push("- "+x.n+(v?" ("+v+")":"")+" × "+cart[k]+" = "+(x.p*cart[k]).toLocaleString()+" EGP")});
-L.push("");if(T.disc)L.push("كود الخصم: "+code.c+" (−"+T.disc.toLocaleString()+" EGP)");if(T.ship)L.push("التوصيل: "+T.ship.toLocaleString()+" EGP");
-L.push("الإجمالي: "+t.toLocaleString()+" EGP","الاسم: "+nm,"التليفون: "+ph,"العنوان: "+ad);if($("cm").value.trim())L.push("ملاحظات: "+$("cm").value.trim());
-dbPost({sheet:"Orders",action:"append",row:["HE"+Date.now(),new Date().toISOString(),nm,ph,"",ad,L.slice(1).join(" | "),t,"new",$("cm").value.trim()]});
+L.push("طريقة الدفع: "+$("pay").value);if(T.disc)L.push("كود الخصم: "+code.c+" (−"+T.disc.toLocaleString()+" EGP)");var shippingUnknown=Number(D.fee)<=0&&!(D.free&&T.sub>=D.free);if(T.ship)L.push("التوصيل: "+T.ship.toLocaleString()+" EGP");else if(shippingUnknown)L.push("التوصيل: يُحدد بعد تأكيد العنوان عبر واتساب");else L.push("التوصيل: مجاني");
+L.push((shippingUnknown?"الإجمالي المبدئي قبل الشحن: ":"الإجمالي: ")+t.toLocaleString()+" EGP","الاسم: "+nm,"التليفون: "+ph,"العنوان: "+ad);if($("cm").value.trim())L.push("ملاحظات: "+$("cm").value.trim());
+
 window.open("https://wa.me/"+D.wa+"?text="+encodeURIComponent(L.join("\n")),"_blank");cart={};code=null;upd();mode("c",false);toast("Opening WhatsApp… 💖")};
 var tm;function toast(s){var t=$("toast");t.textContent=s;t.classList.add("s");clearTimeout(tm);tm=setTimeout(function(){t.classList.remove("s")},2600)}
 /* owner panel */
